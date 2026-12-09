@@ -56,6 +56,7 @@ tokens:
 | ダーク配色 | 持たない |
 | 動き | 定義あり（Web 専用の追加動作。notes.md） |
 | 非HTML規則 | 定義あり（non-html.md） |
+| スライド組版 | 定義あり（non-html.md のスライド節） |
 | 図解部品 | 定義あり（Components の図解部品表） |
 | 意味グループ（層2） | 持たない |
 | content-model | 持たない |
