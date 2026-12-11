@@ -24,7 +24,7 @@
 
   <div class="cols">
   <nav class="toc toc-side" id="toc">
-    <a href="#c1">1 組版</a><a href="#c2">2 図解部品</a><a href="#c3">3 スタイルガイド</a>
+    <a href="#c1">1 組版</a><a href="#c2">2 図解部品</a><a href="#c3">3 スタイルガイド</a><a href="#c4">4 本文部品</a>
   </nav>
 
   <main>
@@ -118,6 +118,34 @@
       <p>本文 16px、行間 1.85、字間 0.02em。見出しは palt 有効。</p>
       <p class="note">注釈 13px、補助色。</p></div>
   </section>
+
+  <section class="chapter" id="c4">
+    <span class="no">04</span>
+    <h2>本文部品</h2>
+    <p class="rv">引用の例。一次情報の言葉は要約せず、そのまま引いて出典を末尾に置く。</p>
+    <blockquote class="rv">
+      <p>デザインは細部に宿る。「遊び」は手を抜く幅ではなく、意図を汲んで判断する幅のことである。</p>
+      <footer>出典: design-library INDEX「定義の範囲と自律判断」</footer>
+    </blockquote>
+    <p class="rv">コードの例。再利用するコマンドは <code>.codeblock</code> で組み、コピーボタンを付ける。行内では <code>scripts/check.sh</code> のように書く。</p>
+    <div class="codeblock rv">
+      <button class="copy" type="button">コピー</button>
+      <pre><code>git clone https://example.com/design-library.git
+cd design-library
+bash scripts/check.sh</code></pre>
+    </div>
+    <p class="rv">アコーディオンの例。折りたたみは Q&A のような場所だけに使う。</p>
+    <div class="accordion rv">
+      <details>
+        <summary>サンプルに実データを入れてよいか</summary>
+        <div class="acc-body"><p>入れない。サンプルはダミーデータに寄せる。</p></div>
+      </details>
+      <details>
+        <summary>閉じた項目の内容は印刷されるか</summary>
+        <div class="acc-body"><p>重要な本文は閉じた状態に隠さない。アコーディオンは補助情報だけに使う。</p></div>
+      </details>
+    </div>
+  </section>
   </main>
   </div>
 </div>
@@ -147,6 +175,12 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   }
 }), { rootMargin: '-40% 0px -55% 0px' });
 document.querySelectorAll('.chapter').forEach(el => spy.observe(el));
+document.querySelectorAll('.codeblock button.copy').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const code = btn.closest('.codeblock').querySelector('code');
+    if (code && navigator.clipboard) navigator.clipboard.writeText(code.textContent);
+  });
+});
 </script>
 </body>
 </html>

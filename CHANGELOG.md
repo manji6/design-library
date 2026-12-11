@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [0.7.0] - 2026-12-11
+
+Issue #24（未定義部品の backlog）の3件をまとめて部品化した。いずれも editorial のみが対象で、command-core には広げない。
+
+- 引用（blockquote）を新設: 左に ink の 2px 罫、出典は末尾に footer／cite（note サイズ・補助色）。DESIGN.md の Components に「要約や自分の言葉は引用にしない」を明記
+- コードの組を新設: pre はティッカーと同じ ticker／ticker-on の対で組み、行内 code は hairline 地。等幅フォントは OS 標準の monospace スタックとし、Typography に例外規則を明記。コピーボタン（button.copy）は .codeblock で pre と組にして右上に置く形に定義し、印刷時は出さないようにした
+- アコーディオン（.accordion）を新設: details を hairline の罫で束ね、summary は太字の見出し、開閉の印（＋／−）を色以外の手がかりとして併記
+- DESIGN.md の宣言表に「本文部品（引用・コード・アコーディオン）定義あり」を追加（宣言表の変更のため minor）
+- sample.html に第4章「本文部品」を追加し、3部品の実例（コピーボタンの動作つき）を掲載
+
 ## [0.6.0] - 2026-12-09
 
 勉強会用資料（スライド8枚）の試作と利用者の赤入れで確定した、スライド組版の型を取り込んだ。
