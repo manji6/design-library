@@ -131,6 +131,34 @@ small, .note { font-size: var(--typography-size-note); color: var(--colors-sub);
   .dg .annotation { margin-left: 0; }
 }
 
+/* 引用 */
+blockquote { margin: var(--spacing-s3) 0; padding: var(--spacing-s1) 0 var(--spacing-s1) var(--spacing-s3);
+  border-left: 2px solid var(--colors-ink); max-width: var(--typography-line-length); }
+blockquote p { margin: 0 0 var(--spacing-s1); }
+blockquote p:last-of-type { margin-bottom: 0; }
+blockquote footer, blockquote cite { display: block; margin-top: var(--spacing-s1);
+  font-size: var(--typography-size-note); color: var(--colors-sub); font-style: normal; }
+
+/* コード */
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em;
+  background: var(--colors-hairline); padding: 0 0.3em; }
+pre { background: var(--colors-ticker); color: var(--colors-ticker-on);
+  padding: var(--spacing-s2); overflow-x: auto; margin: var(--spacing-s2) 0; }
+pre code { background: none; padding: 0; font-size: var(--typography-size-note); line-height: 1.7; }
+.codeblock { position: relative; margin: var(--spacing-s2) 0; }
+.codeblock pre { margin: 0; }
+.codeblock button.copy { position: absolute; top: var(--spacing-s1); right: var(--spacing-s1); }
+
+/* アコーディオン */
+.accordion { border-top: var(--border-width) solid var(--colors-hairline); margin: var(--spacing-s2) 0; }
+.accordion details { border-bottom: var(--border-width) solid var(--colors-hairline); }
+.accordion summary { cursor: pointer; font-weight: 700; padding: var(--spacing-s2) 0; list-style: none; }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after { content: "+"; float: right; color: var(--colors-key-text); font-weight: 700; }
+.accordion details[open ] summary::after { content: "−"; }
+.accordion .acc-body { padding: 0 0 var(--spacing-s2); }
+.accordion .acc-body p:first-child { margin-top: 0; }
+
 /* コピーボタン等 */
 button.copy { border: var(--border-width) solid var(--colors-hairline); background: var(--colors-paper);
   color: var(--colors-key-text); padding: 2px var(--spacing-s1); cursor: pointer; font: inherit;
@@ -143,7 +171,7 @@ button.copy { border: var(--border-width) solid var(--colors-hairline); backgrou
 }
 
 @media print {
-  .progress, .toc, .ticker { display: none; }
+  .progress, .toc, .ticker, button.copy { display: none; }
   .js .rv { opacity: 1; transform: none; }
   main, .page-wide { max-width: none; }
   .cols { grid-template-columns: 1fr; }
