@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スライドサンプル（エディトリアル） — 生成AIツールの社内利用アンケート</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* スライド見本のページ側スタイル。組版の規則は non-html.md の「スライド」節が正本。
+     ここはその実例であり、デザインの CSS（editorial.css）には含めない。 */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--colors-hairline); font-family: var(--typography-font-family); color: var(--colors-ink); }
+  .deck { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 40px; }
+  .deck-note { font-size: 13px; color: var(--colors-sub); }
+  .slide { container-type: inline-size; aspect-ratio: 16 / 9; background: var(--colors-paper);
+    display: flex; flex-direction: column; overflow: hidden; }
+  /* 表紙: 全面ブリードの抽象アート背景、白抜きタイトルは左下。ヘッダー帯とフッターは置かない */
+  .slide.cover { background: #141210; position: relative; justify-content: flex-end; }
+  .slide.cover .art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .slide.cover .cover-in { position: relative; padding: 0 8% 7%; }
+  .slide.cover h1 { color: #F5F1EA; font-size: 4.6cqw; font-weight: 900; line-height: 1.35; margin: 0 0 1.2cqw; }
+  .slide.cover p { color: #F5F1EA; font-size: 1.7cqw; margin: 0; opacity: 0.85; }
+  /* 本文スライド: ヘッダー帯 → タイトル → 補足文 → オブジェクト範囲。開始位置は全スライド共通 */
+  .s-head { height: 9%; min-height: 9%; border-bottom: 1px solid var(--colors-ink);
+    display: flex; justify-content: space-between; align-items: center; padding: 0 8%;
+    font-size: 1.45cqw; color: var(--colors-sub); }
+  .s-head .kick b { color: var(--colors-key); font-weight: 900; margin-right: 0.6em; }
+  .s-body { padding: 3.2% 8% 6%; display: flex; flex-direction: column; flex: 1; }
+  .s-body h2 { font-size: 3.4cqw; font-weight: 900; line-height: 1.4; margin: 0; }
+  .s-body .lead { font-size: 1.8cqw; line-height: 1.7; margin: 1.4cqw 0 0; max-width: 34em; }
+  .s-obj { margin-top: 3.4cqw; }
+  .meta { border-collapse: collapse; }
+  .meta th, .meta td { border: 1px solid var(--colors-hairline); padding: 1cqw 1.6cqw; text-align: left; font-size: 1.6cqw; }
+  .meta th { color: var(--colors-sub); font-weight: 500; }
+  .stats { display: flex; gap: 4cqw; flex-wrap: wrap; }
+  .stat b { font-size: 4.4cqw; font-weight: 900; font-variant-numeric: tabular-nums; display: block; line-height: 1.2; }
+  .stat span { font-size: 1.5cqw; color: var(--colors-sub); }
+  table.data { border-collapse: collapse; width: 100%; margin-top: 2.6cqw; }
+  table.data th, table.data td { border: 1px solid var(--colors-hairline); padding: 0.9cqw 1.4cqw; text-align: left; font-size: 1.7cqw; }
+  table.data thead th { border-bottom: 2px solid var(--colors-ink); }
+  table.data .num { font-variant-numeric: tabular-nums; }
+  .card { border: 1px solid var(--colors-hairline); padding: 2.2cqw 2.6cqw; font-size: 1.9cqw; line-height: 1.8; }
+  .flow { display: flex; align-items: center; gap: 1.6cqw; margin-top: 2.6cqw; flex-wrap: wrap; }
+  .flow .st { border: 1px solid var(--colors-hairline); padding: 1.4cqw 1.8cqw; font-size: 1.7cqw; font-weight: 700; }
+  .flow .st small { display: block; font-weight: 400; color: var(--colors-sub); font-size: 1.4cqw; margin-top: 0.4cqw; }
+  /* 朱はキッカーの節番号だけ（1スライド1か所）。強調は ink の太枠で示す */
+  .flow .st.emph { border: 2px solid var(--colors-ink); }
+  .flow .ar { font-size: 1.8cqw; }
+</style>
+</head>
+<body>
+<div class="deck">
+  <p class="deck-note">design-library / designs / editorial — スライドサンプル（16:9）。題材は共通題材ミニサンプルと同じダミー調査。組版は non-html.md「スライド」節の実例。</p>
+
+  <section class="slide cover">
+    <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="1290" cy="215" r="185" fill="none" stroke="#E05729" stroke-width="3"/>
+      <circle cx="1290" cy="215" r="120" fill="none" stroke="#F5F1EA" stroke-width="1.5" opacity="0.6"/>
+      <line x1="0" y1="690" x2="1600" y2="470" stroke="#E05729" stroke-width="2" opacity="0.8"/>
+      <line x1="0" y1="740" x2="1600" y2="540" stroke="#F5F1EA" stroke-width="1" opacity="0.35"/>
+      <circle cx="330" cy="300" r="7" fill="#E05729"/>
+      <circle cx="470" cy="262" r="5" fill="#F5F1EA" opacity="0.8"/>
+      <circle cx="1080" cy="560" r="6" fill="#F5F1EA" opacity="0.7"/>
+    </svg>
+    <div class="cover-in">
+      <h1>生成AIツールの<br>社内利用アンケート</h1>
+      <p>調査結果の報告 — ダミーデータによるスライド見本</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="s-head"><span>生成AIツールの社内利用アンケート</span><span class="kick"><b>01</b>Question ｜ 調査の概要</span></div>
+    <div class="s-body">
+      <h2>利用はどこまで広がったか</h2>
+      <p class="lead">導入から半年。広がりを「試したか」ではなく「日常の業務に入ったか」で測る。</p>
+      <div class="s-obj">
+        <table class="meta">
+          <tr><th>対象</th><td>社員 248人（ダミーデータ）</td><th>方法</th><td>Webアンケート</td></tr>
+          <tr><th>観点</th><td colspan="3">日常利用の割合、用途別の利用率、未使用の理由</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="s-head"><span>生成AIツールの社内利用アンケート</span><span class="kick"><b>02</b>Data ｜ 利用の実態</span></div>
+    <div class="s-body">
+      <h2>週1回以上使う人は 62%</h2>
+      <p class="lead">日常利用 92人、試用中 62人、未使用 94人。効果の実感は用途で差が出た。</p>
+      <div class="s-obj">
+        <div class="stats">
+          <div class="stat"><b>62%</b><span>週1回以上使う割合</span></div>
+          <div class="stat"><b>41%</b><span>業務時間が減ったと感じる割合</span></div>
+          <div class="stat"><b>78%</b><span>用途「文章作成」の利用率</span></div>
+        </div>
+        <table class="data">
+          <thead><tr><th>用途</th><th>文章作成</th><th>要約</th><th>コード補助</th><th>画像生成</th></tr></thead>
+          <tbody><tr><th>利用率（複数回答）</th><td class="num">78%</td><td class="num">64%</td><td class="num">47%</td><td class="num">22%</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="s-head"><span>生成AIツールの社内利用アンケート</span><span class="kick"><b>03</b>Conclusion ｜ 結論</span></div>
+    <div class="s-body">
+      <h2>壁は性能ではなく、使い方の共有</h2>
+      <p class="lead">未使用の理由で最も多かったのは「何に使えるか分からない」だった。</p>
+      <div class="s-obj">
+        <div class="card">次の手は、ツールの追加導入ではなく、用途別の使い方事例を共有すること。事例は利用率の高い「文章作成」と「要約」から作る。</div>
+        <div class="flow">
+          <span class="st">未使用<small>94人</small></span><span class="ar">→</span>
+          <span class="st">試用中<small>62人</small></span><span class="ar">→</span>
+          <span class="st emph">日常利用<small>92人</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
