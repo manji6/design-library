@@ -11,6 +11,7 @@
 - デザインを指定するときは名前で言う（例: 「エディトリアルで」）。名前と slug の対応は INDEX.md の名前解決表にある。
 - 図解は diagrams/index.md の「読者の問い」から引く。
 - 公開サンプルの一覧は GitHub Pages のトップ（index.html）から辿れる。
+- 新しいデザインを足すときは guides/adding-a-design.md の手順で進める（AI に依頼して作る前提の手順書）。
 
 ## 方針
 
