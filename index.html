@@ -3,36 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>design-library</title>
+<title>design-library — サンプル入口</title>
 <style>
-  body { font-family: "Murecho", "Noto Sans JP", sans-serif; margin: 40px auto; max-width: 720px; padding: 0 20px; line-height: 1.8; color: #1C1A17; background: #FEFEFD; }
-  h1 { font-size: 32px; border-bottom: 2px solid #1C1A17; padding-bottom: 8px; }
-  h2 { margin-top: 40px; font-size: 20px; }
-  a { color: #BA4F2C; }
-  .ver { color: #6E6A64; font-size: 13px; }
+  * { box-sizing: border-box; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; margin: 0; color: #111; background: #fff; line-height: 1.75; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { border-bottom: 2px solid #111; padding-bottom: 16px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: 0.02em; }
+  h2 { font-size: 18px; margin: 48px 0 12px; border-bottom: 1px solid #111; padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 0; }
+  p { margin: 8px 0; }
+  a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+  .sub { color: #555; font-size: 13px; }
+  .design { border: 1px solid #111; padding: 20px; margin: 16px 0; }
+  .design .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .slug { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #555; }
+  .status { font-size: 12px; border: 1px solid #111; padding: 1px 8px; white-space: nowrap; }
+  .status.draft { border-style: dashed; }
+  .colors { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0 4px; padding: 0; list-style: none; }
+  .colors li { display: flex; align-items: center; gap: 6px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+  .sw { width: 18px; height: 18px; border: 1px solid #999; display: inline-block; }
+  .samples { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .samples li { font-size: 14px; }
+  .none { color: #555; font-size: 14px; }
+  ul.plain { margin: 8px 0; padding-left: 20px; }
 </style>
 </head>
 <body>
-<h1>design-library</h1>
-<p class="ver">現在の版は <a href="https://github.com/manji6/design-library/releases">Releases</a> と INDEX を参照（このページには版番号を固定表示しない）</p>
-<p>資料・読み物・Webページのためのデザイン定義の置き場。定義の正本は GitHub リポジトリ側の各 DESIGN.md と diagrams/ にある。このページはサンプルへの入口。</p>
+<div class="wrap">
+<header>
+  <h1>design-library</h1>
+  <p class="sub">資料・読み物・Webページのためのデザイン定義と、そのサンプルの入口。定義の正本は GitHub リポジトリの各 DESIGN.md と diagrams/ にある。現在の版は <a href="https://github.com/manji6/design-library/releases">Releases</a> と <a href="https://github.com/manji6/design-library/blob/main/INDEX.md">INDEX</a> を参照。</p>
+</header>
 
-<h2>デザインのサンプル</h2>
-<ul>
-  <li><a href="designs/editorial/sample.html">エディトリアル（editorial）</a> — 資料・読み物のための雑誌風デザイン</li>
-  <li><a href="designs/command-core/sample.html">MAGIコア（command-core）</a> — 運用ダッシュボードのためのコンソール風デザイン（draft）</li>
+<h2>デザインとサンプル</h2>
+
+<section class="design">
+  <div class="head">
+    <h3>エディトリアル <span class="slug">editorial</span></h3>
+    <span class="status">ready</span>
+  </div>
+  <p>資料・読み物・調査レポートのための雑誌風デザイン。マストヘッド、ティッカー、朱の大番号の章見出し、罫線のカードで組む。</p>
+  <ul class="colors">
+    <li><span class="sw" style="background:#FEFEFD"></span>paper #FEFEFD</li>
+    <li><span class="sw" style="background:#E05729"></span>key #E05729</li>
+    <li><span class="sw" style="background:#BA4F2C"></span>key-text #BA4F2C</li>
+    <li><span class="sw" style="background:#1C1A17"></span>ink #1C1A17</li>
+    <li><span class="sw" style="background:#6E6A64"></span>sub #6E6A64</li>
+    <li><span class="sw" style="background:#E3DED6"></span>hairline #E3DED6</li>
+    <li><span class="sw" style="background:#141210"></span>ticker #141210</li>
+  </ul>
+  <ul class="samples">
+    <li><a href="designs/editorial/sample.html">HTMLサンプル</a></li>
+    <li><a href="designs/editorial/slides.html">スライドサンプル</a></li>
+    <li><a href="designs/editorial/sample-mini.html">共通題材ミニサンプル</a></li>
+  </ul>
+</section>
+
+<section class="design">
+  <div class="head">
+    <h3>MAGIコア <span class="slug">command-core</span></h3>
+    <span class="status draft">draft</span>
+  </div>
+  <p>運用ダッシュボードのためのコンソール風デザイン。ドック、パネル、ステータス行、状態色で状態を見せる。図解部品とスライド規則は未定。</p>
+  <ul class="colors">
+    <li><span class="sw" style="background:#070708"></span>bg #070708</li>
+    <li><span class="sw" style="background:#0E0F12"></span>panel #0E0F12</li>
+    <li><span class="sw" style="background:#ECE9E2"></span>ink #ECE9E2</li>
+    <li><span class="sw" style="background:#FF6B00"></span>key #FF6B00</li>
+    <li><span class="sw" style="background:#35E065"></span>ok #35E065</li>
+    <li><span class="sw" style="background:#FFB000"></span>warn #FFB000</li>
+    <li><span class="sw" style="background:#00D9EC"></span>info #00D9EC</li>
+    <li><span class="sw" style="background:#FF3B30"></span>error #FF3B30</li>
+  </ul>
+  <ul class="samples">
+    <li><a href="designs/command-core/sample.html">HTMLサンプル</a></li>
+    <li><a href="designs/command-core/sample-mini.html">共通題材ミニサンプル</a></li>
+    <li class="none">スライドサンプル: 規則が未定のためなし（デザインの詳細が固まった後に追加）</li>
+  </ul>
+</section>
+
+<p class="sub">台帳のみ（name-only、サンプルなし）: ダークシネマ（dark-cinema）、スイスミニマル（swiss-minimal）、朝刊（morning-edition、実体は朝刊サイト側）。</p>
+
+<h2>デザイン比較（共通題材ミニサンプル）</h2>
+<p>同じダミー調査（生成AIツールの社内利用アンケート）を、意味内容をそろえて各デザインで組んだもの。表現の違いを見比べるためのページ。</p>
+<ul class="plain">
+  <li><a href="compare.html">比較ページ（2デザインを並べて表示）</a></li>
 </ul>
 
 <h2>図解パターン</h2>
-<ul>
+<p>図解は「描き方」ではなく情報の表現構造の定義。選ぶときは読者の問いから引く。</p>
+<ul class="plain">
   <li><a href="https://github.com/manji6/design-library/blob/main/diagrams/index.md">図解の選択索引</a>（読者の問いから引く）</li>
-  <li><a href="https://github.com/manji6/design-library/blob/main/diagrams/patterns/flow/state-transition.md">状態遷移</a>（第1号パターン、実例の分解つき）</li>
+  <li><a href="https://github.com/manji6/design-library/blob/main/diagrams/patterns/flow/state-transition.md">状態遷移</a>（example）／<a href="https://github.com/manji6/design-library/blob/main/diagrams/patterns/compare/two-way-contrast.md">2項比較</a>（example）</li>
+  <li>描画例: <a href="designs/editorial/sample.html#c2">エディトリアル HTMLサンプルの第2章「図解部品」</a>（状態遷移と2項比較の実例）</li>
 </ul>
 
 <h2>文書</h2>
-<ul>
+<ul class="plain">
   <li><a href="https://github.com/manji6/design-library/blob/main/INDEX.md">INDEX（エージェント入口）</a></li>
   <li><a href="https://github.com/manji6/design-library/blob/main/README.md">README</a></li>
+  <li><a href="https://github.com/manji6/design-library/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+  <li><a href="https://github.com/manji6/design-library/releases">Releases</a></li>
 </ul>
+</div>
 </body>
 </html>
